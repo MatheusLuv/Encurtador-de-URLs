@@ -75,3 +75,7 @@ Cada link é único, pertence a um usuário autenticado e redireciona automatica
 ### Acesse o Projeto em:
 
     http://localhost:3000
+
+### 🧑‍💻 Resultado:
+
+https://github.com/user-attachments/assets/1ef5980e-0139-4adc-88e3-8ffd1057f182
