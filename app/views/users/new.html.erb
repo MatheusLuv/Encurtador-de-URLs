@@ -1,0 +1,13 @@
+<h1>Criar Conta</h1>
+
+<% if flash[:alert] %>
+  <p style="color:red"><%= flash[:alert] %></p>
+<% end %>
+
+<%= form_with model: @user, url: users_path, data: { turbo: false } do |f| %>
+  <p>Nome: <%= f.text_field :name %></p>
+  <p>Email: <%= f.email_field :email %></p>
+  <p>Senha: <%= f.password_field :password %></p>
+  <p>Confirmar senha: <%= f.password_field :password_confirmation %></p>
+  <%= f.submit "Cadastrar" %>
+<% end %>

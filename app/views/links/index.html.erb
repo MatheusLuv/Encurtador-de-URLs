@@ -1,0 +1,31 @@
+<h1>Meus Links</h1>
+
+<!-- Links de ação -->
+<%= link_to "Novo link", new_link_path %> |
+<%= form_with url: logout_path, method: :delete, data: { turbo: false } do %>
+  <%= submit_tag "Sair" %>
+<% end %>
+<!-- Mensagens de flash -->
+<% if flash[:notice] %>
+  <p style="color: green;"><%= flash[:notice] %></p>
+<% elsif flash[:alert] %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
+
+<!-- Lista de links -->
+<ul>
+  <% @links.each do |link| %>
+    <li>
+      <!-- Link original -->
+      <%= link.original_url %> → 
+
+      <!-- Link encurtado, abre em nova aba -->
+      <%= link_to short_url(code: link.code), short_url(code: link.code), target: "_blank" %>
+
+      <!-- Botão de excluir -->
+      <%= form_with url: link_path(link), method: :delete, data: { turbo: false } do %>
+      <%= submit_tag "Excluir", data: { confirm: "Tem certeza que quer excluir este link?" } %>
+<% end %>
+    </li>
+  <% end %>
+</ul>

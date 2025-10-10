@@ -1,0 +1,12 @@
+<h1>Novo Link</h1>
+
+<% if flash[:alert] %>
+  <p style="color:red"><%= flash[:alert] %></p>
+<% end %>
+
+<%= form_with model: @link, url: links_path do |f| %>
+  <p>URL original: <%= f.text_field :original_url %></p>
+  <%= f.submit "Encurtar" %>
+<% end %>
+
+<%= link_to "Voltar", links_path %>
